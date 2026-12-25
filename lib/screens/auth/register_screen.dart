@@ -47,7 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               setState(() => _acceptedTerms = true);
               Navigator.pop(ctx);
             },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.authPurple),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             child: const Text('Accept Terms & Privacy'),
           ),
         ],
@@ -104,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.authPurple,
+                            color: AppColors.primary,
                             letterSpacing: 1.2,
                           ),
                         ),
@@ -148,7 +148,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _nameController,
                           decoration: const InputDecoration(
                             labelText: 'Full Name / Company Name',
-                            prefixIcon: Icon(Icons.person_outline, color: AppColors.authPurple),
+                            prefixIcon: Icon(Icons.person_outline, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || val.isEmpty ? 'Please enter your name' : null,
                         ),
@@ -159,7 +159,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           keyboardType: TextInputType.emailAddress,
                           decoration: const InputDecoration(
                             labelText: 'Email Address',
-                            prefixIcon: Icon(Icons.email_outlined, color: AppColors.authPurple),
+                            prefixIcon: Icon(Icons.email_outlined, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || !val.contains('@') ? 'Enter a valid email' : null,
                         ),
@@ -170,7 +170,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           keyboardType: TextInputType.phone,
                           decoration: const InputDecoration(
                             labelText: 'Phone Number',
-                            prefixIcon: Icon(Icons.phone_outlined, color: AppColors.authPurple),
+                            prefixIcon: Icon(Icons.phone_outlined, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || val.length < 10 ? 'Enter valid phone number' : null,
                         ),
@@ -181,7 +181,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           obscureText: _obscurePassword,
                           decoration: InputDecoration(
                             labelText: 'Password',
-                            prefixIcon: const Icon(Icons.lock_outline, color: AppColors.authPurple),
+                            prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 _obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -199,7 +199,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           children: [
                             Checkbox(
                               value: _acceptedTerms,
-                              activeColor: AppColors.authPurple,
+                              activeColor: AppColors.primary,
                               onChanged: (val) => setState(() => _acceptedTerms = val ?? false),
                             ),
                             Expanded(
@@ -213,7 +213,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       TextSpan(
                                         text: 'Terms, Conditions & Privacy Policy',
                                         style: TextStyle(
-                                          color: AppColors.authPurple,
+                                          color: AppColors.primary,
                                           fontWeight: FontWeight.bold,
                                           decoration: TextDecoration.underline,
                                         ),
@@ -287,7 +287,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   }
                                 },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.authPurple,
+                            backgroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -309,7 +309,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               onTap: () => Navigator.pushNamed(context, '/login'),
                               child: const Text(
                                 'Sign In',
-                                style: TextStyle(color: AppColors.authPurple, fontWeight: FontWeight.bold),
+                                style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],

@@ -212,16 +212,21 @@ class _DriveCarrierScreenState extends State<DriveCarrierScreen> {
     }
   }
 
+  double _roundCurrency(double val) => (val * 100).roundToDouble() / 100;
+
   Future<void> _submitBid(Map<String, dynamic> shipment) async {
     final sId = shipment['id'] as int;
     final offerData = _driverOffers[sId];
 
-    final double? quote = offerData?['quote'] as double?;
+    final double estPrice = (shipment['estimatedPrice'] as num?)?.toDouble() ?? 100.0;
+    final int selectedPct = (offerData?['percentage'] as int?) ?? 5;
+    final double pctAmount = _roundCurrency(estPrice * selectedPct / 100);
+    final double quote = _roundCurrency(estPrice + pctAmount);
     final DateTime? journeyDate = offerData?['date'] as DateTime?;
 
-    if (quote == null || quote <= 0) {
+    if (quote <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a valid bid quote amount.'), backgroundColor: Colors.orange),
+        const SnackBar(content: Text('Please select a valid bid percentage.'), backgroundColor: Colors.orange),
       );
       return;
     }
@@ -249,19 +254,26 @@ class _DriveCarrierScreenState extends State<DriveCarrierScreen> {
       driverId: driverId,
       offerPrice: quote,
       pickupDate: dateStr,
+      bidPercentage: selectedPct,
+      basePrice: estPrice,
     );
 
     if (mounted) {
       if (success) {
         setState(() {
           _driverOffers[sId] = {
+            'percentage': selectedPct,
+            'basePrice': estPrice,
             'quote': quote,
             'date': journeyDate,
             'offered': true,
           };
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Bid of \$$quote submitted successfully for Shipment #$sId!'), backgroundColor: Colors.green),
+          SnackBar(
+            content: Text('Bid of \$${quote.toStringAsFixed(2)} (+$selectedPct%) submitted for Shipment #$sId!'),
+            backgroundColor: Colors.green,
+          ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -291,9 +303,9 @@ class _DriveCarrierScreenState extends State<DriveCarrierScreen> {
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: Colors.blue.withValues(alpha: 0.06),
+                        color: AppColors.primary.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Colors.blue.withValues(alpha: 0.25)),
+                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
                       ),
                       child: LayoutBuilder(
                         builder: (context, constraints) {
@@ -884,154 +896,197 @@ class _DriveCarrierScreenState extends State<DriveCarrierScreen> {
                 children: [
                   const Icon(Icons.check_circle, color: Colors.green, size: 20),
                   const SizedBox(width: 8),
-                  Text(
-                    '✔ Offer sent: \$${offer['quote']} on ${DateFormat('MMM d, y').format(offer['date'] as DateTime)}',
-                    style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 13),
+                  Expanded(
+                    child: Text(
+                      '✔ Offer sent: \$${((offer['quote'] as num?)?.toDouble() ?? estPrice).toStringAsFixed(2)} (+${offer['percentage'] ?? 5}%) on ${DateFormat('MMM d, y').format(offer['date'] as DateTime)}',
+                      style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 13),
+                    ),
                   ),
                 ],
               ),
             ),
           ] else ...[
-            LayoutBuilder(
-              builder: (context, cardConstraints) {
-                final isCompact = cardConstraints.maxWidth < 420;
-                if (isCompact) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
+            Builder(
+              builder: (context) {
+                final int selectedPct = (offer['percentage'] as int?) ?? 5;
+                final double pctAmount = _roundCurrency(estPrice * selectedPct / 100);
+                final double calculatedTotal = _roundCurrency(estPrice + pctAmount);
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Live percentage & calculation readout
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryLight.withValues(alpha: 0.45),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            flex: 5,
-                            child: TextField(
-                              keyboardType: TextInputType.number,
-                              decoration: InputDecoration(
-                                hintText: 'Quote (\$)',
-                                prefixText: '\$ ',
-                                isDense: true,
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  const Text(
+                                    'Bid Percentage',
+                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.darkText),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primary,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      '+$selectedPct%',
+                                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              onChanged: (val) {
-                                final parsed = double.tryParse(val);
-                                _driverOffers[sId] = {
-                                  ..._driverOffers[sId] ?? {},
-                                  'quote': parsed,
-                                };
-                              },
-                            ),
+                              Text(
+                                '\$${calculatedTotal.toStringAsFixed(2)}',
+                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primary),
+                              ),
+                            ],
                           ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            flex: 6,
-                            child: OutlinedButton.icon(
-                              onPressed: () async {
-                                final picked = await showDatePicker(
-                                  context: context,
-                                  initialDate: DateTime.now(),
-                                  firstDate: DateTime.now(),
-                                  lastDate: DateTime.now().add(const Duration(days: 30)),
-                                );
-                                if (picked != null) {
-                                  setState(() {
-                                    _driverOffers[sId] = {
-                                      ..._driverOffers[sId] ?? {},
-                                      'date': picked,
-                                    };
-                                  });
-                                }
-                              },
-                              icon: const Icon(Icons.calendar_today, size: 14),
-                              label: Text(
-                                offer['date'] != null ? DateFormat('MMM d').format(offer['date'] as DateTime) : 'Journey Date',
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                              ),
-                            ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Est. \$${estPrice.toStringAsFixed(2)} + $selectedPct% (+\$${pctAmount.toStringAsFixed(2)}) = \$${calculatedTotal.toStringAsFixed(2)}',
+                            style: const TextStyle(fontSize: 11, color: AppColors.secondaryText, fontWeight: FontWeight.w500),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      ElevatedButton(
-                        onPressed: () => _submitBid(s),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
-                        child: const Text('Send Bid', style: TextStyle(fontWeight: FontWeight.bold)),
-                      ),
-                    ],
-                  );
-                }
+                    ),
+                    const SizedBox(height: 10),
 
-                return Row(
-                  children: [
-                    Expanded(
-                      flex: 3,
-                      child: TextField(
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                          hintText: 'Quote (\$)',
-                          prefixText: '\$ ',
-                          isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
-                        onChanged: (val) {
-                          final parsed = double.tryParse(val);
-                          _driverOffers[sId] = {
-                            ..._driverOffers[sId] ?? {},
-                            'quote': parsed,
-                          };
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      flex: 4,
-                      child: OutlinedButton.icon(
-                        onPressed: () async {
-                          final picked = await showDatePicker(
-                            context: context,
-                            initialDate: DateTime.now(),
-                            firstDate: DateTime.now(),
-                            lastDate: DateTime.now().add(const Duration(days: 30)),
+                    // Horizontal scrollable 1% - 13% selector
+                    SizedBox(
+                      height: 58,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 13,
+                        separatorBuilder: (_, __) => const SizedBox(width: 8),
+                        itemBuilder: (context, idx) {
+                          final int pct = idx + 1;
+                          final bool isSelected = pct == selectedPct;
+                          final double itemAdded = _roundCurrency(estPrice * pct / 100);
+                          final double itemTotal = _roundCurrency(estPrice + itemAdded);
+
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _driverOffers[sId] = {
+                                  ..._driverOffers[sId] ?? {},
+                                  'percentage': pct,
+                                  'basePrice': estPrice,
+                                  'quote': itemTotal,
+                                };
+                              });
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 160),
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: isSelected ? AppColors.primary : Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: isSelected ? AppColors.primary : Colors.grey.shade300,
+                                  width: isSelected ? 1.5 : 1,
+                                ),
+                                boxShadow: isSelected
+                                    ? [
+                                        BoxShadow(
+                                          color: AppColors.primary.withValues(alpha: 0.22),
+                                          blurRadius: 6,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ]
+                                    : null,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    '+$pct%',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: isSelected ? Colors.white : AppColors.darkText,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '\$${itemTotal.toStringAsFixed(0)}',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w500,
+                                      color: isSelected ? Colors.white.withValues(alpha: 0.9) : AppColors.secondaryText,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           );
-                          if (picked != null) {
-                            setState(() {
-                              _driverOffers[sId] = {
-                                ..._driverOffers[sId] ?? {},
-                                'date': picked,
-                              };
-                            });
-                          }
                         },
-                        icon: const Icon(Icons.calendar_today, size: 14),
-                        label: Text(
-                          offer['date'] != null ? DateFormat('MMM d').format(offer['date'] as DateTime) : 'Journey Date',
-                          style: const TextStyle(fontSize: 12),
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    ElevatedButton(
-                      onPressed: () => _submitBid(s),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      ),
-                      child: const Text('Send Bid', style: TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 12),
+
+                    // Journey Date + Send Bid Row
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate: DateTime.now(),
+                                firstDate: DateTime.now(),
+                                lastDate: DateTime.now().add(const Duration(days: 30)),
+                              );
+                              if (picked != null) {
+                                setState(() {
+                                  _driverOffers[sId] = {
+                                    ..._driverOffers[sId] ?? {},
+                                    'date': picked,
+                                  };
+                                });
+                              }
+                            },
+                            icon: const Icon(Icons.calendar_today, size: 14),
+                            label: Text(
+                              offer['date'] != null ? DateFormat('MMM d').format(offer['date'] as DateTime) : 'Journey Date',
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: () => _submitBid(s),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                            child: Text(
+                              'Send Bid (\$${calculatedTotal.toStringAsFixed(0)})',
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 );

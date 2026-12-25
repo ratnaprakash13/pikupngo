@@ -244,7 +244,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           keyboardType: TextInputType.emailAddress,
                           decoration: const InputDecoration(
                             hintText: 'Enter your email',
-                            prefixIcon: Icon(Icons.email, color: Colors.lightBlue),
+                            prefixIcon: Icon(Icons.email_outlined, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || !val.contains('@') ? 'Enter a valid email' : null,
                         ),
@@ -271,7 +271,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               ),
                               child: Text(
                                 _resendingOtp ? 'Sending...' : 'Resend OTP',
-                                style: const TextStyle(fontSize: 12, color: Colors.lightBlue, fontWeight: FontWeight.bold),
+                                style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],
@@ -284,7 +284,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           decoration: const InputDecoration(
                             hintText: 'Enter the OTP from your email',
                             counterText: '',
-                            prefixIcon: Icon(Icons.verified_user, color: Colors.green),
+                            prefixIcon: Icon(Icons.verified_user_outlined, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || val.trim().isEmpty ? 'OTP is required' : null,
                         ),
@@ -310,7 +310,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           obscureText: !_showNewPassword,
                           decoration: InputDecoration(
                             hintText: 'Enter new password',
-                            prefixIcon: const Icon(Icons.lock, color: Colors.orange),
+                            prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                             suffixIcon: IconButton(
                               icon: Icon(_showNewPassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
                               onPressed: () => setState(() => _showNewPassword = !_showNewPassword),
@@ -335,7 +335,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           obscureText: !_showConfirmPassword,
                           decoration: InputDecoration(
                             hintText: 'Confirm new password',
-                            prefixIcon: const Icon(Icons.lock_outline, color: Colors.lightBlue),
+                            prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                             suffixIcon: IconButton(
                               icon: Icon(_showConfirmPassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
                               onPressed: () => setState(() => _showConfirmPassword = !_showConfirmPassword),
@@ -353,7 +353,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         ElevatedButton.icon(
                           onPressed: _loading ? null : _onSubmit,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF4C8CFF),
+                            backgroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -384,7 +384,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               child: const Text(
                                 'Go back',
                                 style: TextStyle(
-                                  color: AppColors.authPurple, 
+                                  color: AppColors.primary, 
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
                                 ),

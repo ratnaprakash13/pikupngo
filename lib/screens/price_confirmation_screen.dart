@@ -60,7 +60,7 @@ class _PriceConfirmationScreenState extends State<PriceConfirmationScreen> {
         'price': (basePrice * 0.95).roundToDouble(),
         'eta': '4–6 Days',
         'badge': 'Budget Friendly',
-        'badgeColor': Colors.blueGrey,
+        'badgeColor': AppColors.secondaryText,
       },
     ];
 
@@ -133,18 +133,18 @@ class _PriceConfirmationScreenState extends State<PriceConfirmationScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                 decoration: BoxDecoration(
-                                  color: Colors.blue.withValues(alpha: 0.1),
+                                  color: Colors.amber.withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
+                                  border: Border.all(color: Colors.amber.withValues(alpha: 0.35)),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  children: const [
-                                    Icon(Icons.shield_outlined, size: 16, color: Colors.blue),
-                                    SizedBox(width: 6),
+                                  children: [
+                                    Icon(Icons.shield_outlined, size: 16, color: Colors.amber.shade800),
+                                    const SizedBox(width: 6),
                                     Text(
                                       'Testing: Payment Bypassed',
-                                      style: TextStyle(color: Colors.blue, fontSize: 12, fontWeight: FontWeight.w600),
+                                      style: TextStyle(color: Colors.amber.shade800, fontSize: 12, fontWeight: FontWeight.w600),
                                     ),
                                   ],
                                 ),
@@ -212,7 +212,7 @@ class _PriceConfirmationScreenState extends State<PriceConfirmationScreen> {
                               label: 'ESTIMATED ROUTE DISTANCE',
                               value: '${distance.toStringAsFixed(1)} miles (~$mins mins)',
                               icon: Icons.straighten,
-                              iconColor: Colors.blueGrey,
+                              iconColor: AppColors.secondaryText,
                             ),
                           ],
                         ),
@@ -241,7 +241,7 @@ class _PriceConfirmationScreenState extends State<PriceConfirmationScreen> {
                                 label: 'ESTIMATED ROUTE DISTANCE',
                                 value: '${distance.toStringAsFixed(1)} miles (~$mins mins)',
                                 icon: Icons.straighten,
-                                iconColor: Colors.blueGrey,
+                                iconColor: AppColors.secondaryText,
                               ),
                             ),
                           ],

@@ -519,7 +519,7 @@ class _ContactScreenState extends State<ContactScreen> {
         decoration: BoxDecoration(
           color: AppColors.backgroundLight,
           gradient: const LinearGradient(
-            colors: [Color(0xFFE3EDF7), Color(0xFFD0E0F0)],
+            colors: [Color(0xFFEAF4EE), AppColors.primaryLight],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),

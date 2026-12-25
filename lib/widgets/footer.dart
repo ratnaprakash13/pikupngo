@@ -11,7 +11,7 @@ class Footer extends StatelessWidget {
 
     if (isMobile) {
       return Container(
-        color: const Color(0xFFE3F2FD),
+        color: const Color(0xFFF0F7F4),
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
         child: Column(
           children: [

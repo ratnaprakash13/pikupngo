@@ -150,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.authPurple,
+                            color: AppColors.primary,
                             letterSpacing: 1.2,
                           ),
                         ),
@@ -167,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           keyboardType: TextInputType.emailAddress,
                           decoration: const InputDecoration(
                             labelText: 'Email Address',
-                            prefixIcon: Icon(Icons.email_outlined, color: AppColors.authPurple),
+                            prefixIcon: Icon(Icons.email_outlined, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || !val.contains('@') ? 'Enter a valid email' : null,
                         ),
@@ -178,7 +178,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           obscureText: _obscurePassword,
                           decoration: InputDecoration(
                             labelText: 'Password',
-                            prefixIcon: const Icon(Icons.lock_outline, color: AppColors.authPurple),
+                            prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 _obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -197,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: () => Navigator.pushNamed(context, '/forgot-password'),
                             child: const Text(
                               'Forgot Password?',
-                              style: TextStyle(color: AppColors.authPurple, fontWeight: FontWeight.w600),
+                              style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
                             ),
                           ),
                         ),
@@ -232,7 +232,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         }
                                       },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.authPurple,
+                                  backgroundColor: AppColors.primary,
                                   padding: const EdgeInsets.symmetric(vertical: 16),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
@@ -249,11 +249,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               const SizedBox(width: 12),
                               Container(
                                 decoration: BoxDecoration(
-                                  color: AppColors.authPurple.withOpacity(0.1),
+                                  color: AppColors.primaryLight,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: IconButton(
-                                  icon: const Icon(Icons.fingerprint, color: AppColors.authPurple, size: 32),
+                                  icon: const Icon(Icons.fingerprint, color: AppColors.primary, size: 32),
                                   onPressed: _authenticateWithBiometrics,
                                   tooltip: 'Sign in with Biometrics / PIN',
                                 ),
@@ -271,7 +271,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               onTap: () => Navigator.pushNamed(context, '/register'),
                               child: const Text(
                                 'Register Now',
-                                style: TextStyle(color: AppColors.authPurple, fontWeight: FontWeight.bold),
+                                style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],

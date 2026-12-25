@@ -19,7 +19,7 @@ class AppColors {
   static const LinearGradient bgGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF5F7FA), Color(0xFFB3C5E3)],
+    colors: [Color(0xFFF5F7FA), Color(0xFFE3F0E9)],
   );
 
   static const LinearGradient carrierGradient = LinearGradient(

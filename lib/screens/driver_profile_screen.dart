@@ -525,7 +525,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> with SingleTi
 
     if (_submissionStatus == 'under_review') {
       label = 'Under Review';
-      color = Colors.blue;
+      color = AppColors.primary;
       icon = Icons.hourglass_top;
     } else if (_submissionStatus == 'verified') {
       label = 'Verified Carrier';
@@ -989,9 +989,9 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> with SingleTi
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.blue.withValues(alpha: 0.05),
+            color: AppColors.primary.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.blue.withValues(alpha: 0.2)),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.22)),
           ),
           child: Row(
             children: const [
@@ -1141,13 +1141,13 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> with SingleTi
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: (isVerified ? Colors.green : Colors.blue).withValues(alpha: 0.15),
+              color: (isVerified ? Colors.green : AppColors.primary).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
               isVerified ? 'Verified' : 'Under Review',
               style: TextStyle(
-                color: isVerified ? Colors.green : Colors.blue,
+                color: isVerified ? Colors.green : AppColors.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 11,
               ),

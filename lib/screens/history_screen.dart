@@ -254,7 +254,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Color _getStatusColor(String status) {
     switch (status) {
       case 'Pending': return const Color(0xFFFFC107);
-      case 'Accepted': return const Color(0xFF0DCAF0);
+      case 'Accepted': return AppColors.primary;
       case 'PaymentPending': return AppColors.primary;
       case 'Confirmed': return Colors.green;
       case 'Completed': return Colors.grey;
@@ -583,13 +583,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ),
               ),
             ),
-          if (isExpanded) _buildBidsSection(shipmentId),
+          if (isExpanded) _buildBidsSection(shipmentId, estimatedPrice: (s['estimatedPrice'] as num?)?.toDouble() ?? 0.0),
         ],
       ),
     );
   }
 
-  Widget _buildBidsSection(int shipmentId) {
+  Widget _buildBidsSection(int shipmentId, {double estimatedPrice = 0.0}) {
     if (_loadingBids[shipmentId] == true) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 20),
@@ -623,7 +623,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: Colors.grey.shade100)),
-            color: bidStatus == 'Counter' ? Colors.blue.shade50.withOpacity(0.3) : Colors.transparent,
+            color: bidStatus == 'Counter' ? AppColors.primaryLight.withValues(alpha: 0.35) : Colors.transparent,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -636,10 +636,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     children: [
                       Text(
                         bidStatus == 'Counter' ? 'Your Counter-Offer' : 'Driver Bid',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: bidStatus == 'Counter' ? Colors.blue.shade800 : AppColors.darkText),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: bidStatus == 'Counter' ? AppColors.primary : AppColors.darkText),
                       ),
                       const SizedBox(height: 2),
                       Text('\$${price.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 15)),
+                      if (ShipmentService.formatBidBreakdown(b, estimatedPrice) case final breakdown?) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          breakdown,
+                          style: const TextStyle(fontSize: 11, color: AppColors.secondaryText, fontWeight: FontWeight.w500),
+                        ),
+                      ],
                     ],
                   ),
                   if (bidStatus == 'Bid') ...[
@@ -754,7 +761,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [Color(0xFF1E3A8A), AppColors.primary]),
+            gradient: const LinearGradient(colors: [AppColors.darkNavy, AppColors.primary]),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(

@@ -188,7 +188,7 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
   Color _getStatusColor(String status) {
     switch (status) {
       case 'Pending': return const Color(0xFFFFC107);
-      case 'Accepted': return const Color(0xFF0DCAF0);
+      case 'Accepted': return AppColors.primary;
       case 'PaymentPending': return AppColors.primary;
       case 'Confirmed': return Colors.green;
       case 'PickedUp': return AppColors.primary;
@@ -447,7 +447,7 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
         margin: const EdgeInsets.only(bottom: 20),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.05),
+          color: AppColors.primaryLight.withValues(alpha: 0.35),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.primary.withValues(alpha: 0.3), width: 1.5),
         ),
@@ -801,9 +801,9 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.blue.withValues(alpha: 0.05),
+                  color: AppColors.primary.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.blue.withValues(alpha: 0.2)),
+                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.22)),
                 ),
                 child: Column(
                   children: [
@@ -1263,7 +1263,7 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 13,
-                                      color: bidStatus == 'Counter' ? Colors.blue.shade800 : AppColors.darkText,
+                                      color: bidStatus == 'Counter' ? AppColors.primary : AppColors.darkText,
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -1271,6 +1271,13 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
                                     '\$${price.toStringAsFixed(2)}',
                                     style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 16),
                                   ),
+                                  if (ShipmentService.formatBidBreakdown(b, (_shipment['estimatedPrice'] as num?)?.toDouble() ?? 0.0) case final breakdown?) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      breakdown,
+                                      style: const TextStyle(fontSize: 11, color: AppColors.secondaryText, fontWeight: FontWeight.w500),
+                                    ),
+                                  ],
                                 ],
                               ),
                               if (bidStatus == 'Counter')
@@ -1333,7 +1340,7 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
-                                color: bidStatus == 'Counter' ? Colors.blue.shade800 : AppColors.darkText,
+                                color: bidStatus == 'Counter' ? AppColors.primary : AppColors.darkText,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -1341,6 +1348,13 @@ class _ShipmentDetailScreenState extends State<ShipmentDetailScreen> {
                               '\$${price.toStringAsFixed(2)}',
                               style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 16),
                             ),
+                            if (ShipmentService.formatBidBreakdown(b, (_shipment['estimatedPrice'] as num?)?.toDouble() ?? 0.0) case final breakdown?) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                breakdown,
+                                style: const TextStyle(fontSize: 11, color: AppColors.secondaryText, fontWeight: FontWeight.w500),
+                              ),
+                            ],
                           ],
                         ),
                         if (bidStatus == 'Bid') ...[

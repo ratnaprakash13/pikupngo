@@ -447,12 +447,12 @@ class _MobileDrawerState extends State<MobileDrawer> {
             const Divider(),
             if (!resolvedIsLoggedIn) ...[
               ListTile(
-                leading: const Icon(Icons.login, color: AppColors.authPurple),
+                leading: const Icon(Icons.login, color: AppColors.primary),
                 title: const Text('Login'),
                 onTap: () => Navigator.pushNamed(context, '/login'),
               ),
               ListTile(
-                leading: const Icon(Icons.person_add, color: AppColors.authPurple),
+                leading: const Icon(Icons.person_add, color: AppColors.primary),
                 title: const Text('Register'),
                 onTap: () => Navigator.pushNamed(context, '/register'),
               ),

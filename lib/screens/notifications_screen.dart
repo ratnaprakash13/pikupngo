@@ -125,7 +125,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       case 'bid':
         return const Color(0xFFFFC107);
       case 'counter':
-        return const Color(0xFF0DCAF0);
+        return AppColors.primary;
       case 'accepted':
         return Colors.green;
       case 'rejected':
@@ -275,10 +275,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             child: Container(
                               margin: const EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
-                                color: isRead ? Colors.white : const Color(0xFFF0F7FF), // Soft blue for unread
+                                color: isRead ? Colors.white : AppColors.primaryLight.withValues(alpha: 0.35),
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: isRead ? Colors.grey.shade200 : const Color(0xFFD0E3FF),
+                                  color: isRead ? Colors.grey.shade200 : AppColors.primary.withValues(alpha: 0.25),
                                   width: 1,
                                 ),
                                 boxShadow: [

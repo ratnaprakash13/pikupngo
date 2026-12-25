@@ -159,7 +159,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           keyboardType: TextInputType.emailAddress,
                           decoration: const InputDecoration(
                             hintText: 'Enter your email',
-                            prefixIcon: Icon(Icons.email, color: Colors.lightBlue),
+                            prefixIcon: Icon(Icons.email_outlined, color: AppColors.primary),
                           ),
                           validator: (val) => val == null || !val.contains('@') ? 'Enter a valid email' : null,
                         ),
@@ -169,7 +169,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         ElevatedButton.icon(
                           onPressed: _loading ? null : _onSubmit,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF4C8CFF), // matches light blue button
+                            backgroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -191,7 +191,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.arrow_circle_left, color: Colors.green, size: 18),
+                            const Icon(Icons.arrow_circle_left, color: AppColors.primary, size: 18),
                             const SizedBox(width: 6),
                             const Text(
                               'Remember your password? ',
@@ -202,7 +202,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               child: const Text(
                                 'Sign in',
                                 style: TextStyle(
-                                  color: AppColors.authPurple, 
+                                  color: AppColors.primary, 
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
                                 ),

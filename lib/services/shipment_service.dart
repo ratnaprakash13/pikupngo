@@ -261,6 +261,8 @@ class ShipmentService {
     required int driverId,
     required double offerPrice,
     required String pickupDate,
+    int? bidPercentage,
+    double? basePrice,
   }) async {
     final url = Uri.parse('${ApiConfig.baseUrl}/api/shipment-bids');
     final Map<String, String> headers = {
@@ -270,21 +272,48 @@ class ShipmentService {
       headers['Authorization'] = 'Bearer ${AuthService.token}';
     }
     try {
+      final Map<String, dynamic> payload = {
+        'shipmentId': shipmentId,
+        'driverId': driverId,
+        'offerPrice': offerPrice,
+        'pickupDate': pickupDate,
+      };
+      if (bidPercentage != null) payload['bidPercentage'] = bidPercentage;
+      if (basePrice != null) payload['basePrice'] = basePrice;
+
       final response = await http.post(
         url,
         headers: headers,
-        body: json.encode({
-          'shipmentId': shipmentId,
-          'driverId': driverId,
-          'offerPrice': offerPrice,
-          'pickupDate': pickupDate,
-        }),
+        body: json.encode(payload),
       );
       return response.statusCode == 200 || response.statusCode == 201;
     } catch (e) {
       print('Submit bid error: $e');
     }
     return false;
+  }
+
+  /// Formats a human-readable percentage calculation breakdown for a bid,
+  /// using explicit bidPercentage/basePrice if present or inferring 1–13% from shipmentEstimate.
+  static String? formatBidBreakdown(Map<String, dynamic> bid, double shipmentEstimate) {
+    final double offerPrice = (bid['offerPrice'] as num?)?.toDouble() ?? 0.0;
+    final double base = (bid['basePrice'] as num?)?.toDouble() ?? shipmentEstimate;
+    double? pct = (bid['bidPercentage'] as num?)?.toDouble();
+
+    if (pct == null && base > 0 && offerPrice > base) {
+      final double inferred = ((offerPrice - base) / base) * 100;
+      if (inferred >= 0.5 && inferred <= 13.5) {
+        pct = inferred.roundToDouble();
+      }
+    }
+
+    if (pct != null && base > 0) {
+      final double added = offerPrice - base;
+      if (added >= 0) {
+        return 'Base \$${base.toStringAsFixed(2)} + ${pct.round()}% (+\$${added.toStringAsFixed(2)})';
+      }
+    }
+    return null;
   }
 
   // ==================== DELIVERY VERIFICATION OTP ====================
